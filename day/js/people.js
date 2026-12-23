@@ -2,7 +2,7 @@
 /* The people and animals of the town. Every figure is an instance of a skinned body whose moves are stored in a texture. */
 window.AT = window.AT || {};
 AT.people = async (E, base = 'data/', step = () => {}, ver = '') => {
-  const { THREE, scene, U, small, city } = E, { rng, clamp, lerp, hex } = AT, P = AT.plan, R = rng(79), V3 = THREE.Vector3, get = (n, b) => fetch(base + n + ver).then(r => { if (!r.ok) throw Error(n + ' ' + r.status); return b ? r.arrayBuffer() : r.json(); });
+  const { THREE, scene, U, small, city } = E, { rng, clamp, lerp, hex } = AT, P = AT.plan, R = rng(79), V3 = THREE.Vector3, get = (n, b) => fetch(base + (b && AT.b64 ? n.replace('.bin', '.b64.txt') : n) + ver).then(r => { if (!r.ok) throw Error(n + ' ' + r.status); return b ? AT.b64 ? r.text().then(t => Uint8Array.from(atob(t.trim()), c => c.charCodeAt(0)).buffer) : r.arrayBuffer() : r.json(); });
   const [PJ, PB, AJ, AB] = await Promise.all([get('people.json'), get('people.bin', 1), get('animals.json'), get('animals.bin', 1)]); step(.4);
   const rx = a => { const c = Math.cos(a), s = Math.sin(a); return [1, 0, 0, 0, c, -s, 0, s, c]; };
   const pick = a => a[R() * a.length | 0], NB = 22, PER = 31, CL = {}; PJ.clips.forEach(c => CL[c.name] = c);
