@@ -22,6 +22,10 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000
 
+## Update it
+
+Browsers cache the scripts for a few minutes. When you change a file in `js/`, raise the `?v=` number on the script tags at the end of `index.html`, so visitors get the new version straight away.
+
 ## Files
 
 | File | What it holds |
