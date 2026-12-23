@@ -33,7 +33,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <style>
 #intro{position:fixed;inset:0;z-index:20;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:4vw;padding:72px 6vw 40px;transition:background .9s;background:var(--red)}
 #intro h1{font-size:clamp(40px,6.4vw,84px)}#intro p{font-size:clamp(17px,1.6vw,21px);max-width:34em;margin-top:18px}
-#intro .credit{font-size:16px;margin-top:10px}#info .credit{margin-top:10px}
+#intro .credit{font-size:16px;margin-top:10px;line-height:1.7}#info .credit{margin-top:10px}
 #intro .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;min-height:52px;align-items:center}
 .big{min-height:52px;padding:0 24px;font-size:19px;font-weight:700;background:var(--ochre);color:var(--deep)}.big.two{background:var(--deep);color:var(--white)}.big:hover{background:var(--white);color:var(--deep)}
 #plan{width:min(100%,74vh);justify-self:center;display:block;transition:opacity .6s}#plan rect{fill:#5d1a13;transition:fill .5s}#plan rect.b{fill:#efc9a0}#plan .w{fill:none;stroke:var(--ochre);stroke-width:7}#plan .r{fill:none;stroke:#4d8fbd;stroke-width:22;stroke-linecap:round}
@@ -44,7 +44,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <div>
     <h1 data-t="name">Turín romana en vuelo</h1>
     <p data-t="lead">Sobrevuela Julia Augusta Taurinorum: calles, casas, foro y murallas en el siglo I d.&nbsp;C.</p>
-    <p class="credit"><a href="https://archivio.francescocorni.com/scheda/21373" data-t="credit">Inspirada en el dibujo de Augusta Taurinorum de Francesco Corni.</a></p>
+    <p class="credit"><a href="https://archivio.francescocorni.com/scheda/21373" data-t="credit">Inspirada en el dibujo de Augusta Taurinorum de Francesco Corni.</a><br><a href="https://inkline-edizioni.com/prodotto/stampa-disegno-di-francesco-corni/?codice=A_Ur_PIE_Torino1&amp;titolo=Augusta%20Taurinorum,%20Torino" data-t="buy">Comprar una lámina del dibujo</a></p>
     <div class="go"><span id="wait" role="status"><span data-t="load">Construyendo la ciudad</span> <b id="pct">0 %</b></span><button class="big" id="tour" data-t="tour" hidden>Empezar la visita</button><button class="big two" id="free" data-t="free" hidden>Volar por libre</button></div>
   </div>
   <svg id="plan" viewBox="-430 -500 860 900" aria-hidden="true"></svg>
@@ -87,6 +87,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <nav id="list" hidden></nav>
 <section id="info" role="dialog" aria-modal="false" hidden><button class="x" id="shutinfo"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 data-t="help">Controles</h2><dl id="keys"></dl><h2 data-t="about">Fuentes</h2><p data-t="note"></p>
   <p class="credit"><a href="https://archivio.francescocorni.com/scheda/21373" data-t="credit">Inspirada en el dibujo de Augusta Taurinorum de Francesco Corni.</a></p>
+  <p class="credit"><span data-t="own">La reproducción se puede comprar desde la web de la Fondazione Francesco Corni. Yo tengo un ejemplar.</span> <a href="https://inkline-edizioni.com/prodotto/stampa-disegno-di-francesco-corni/?codice=A_Ur_PIE_Torino1&amp;titolo=Augusta%20Taurinorum,%20Torino" data-t="buy">Comprar una lámina del dibujo</a></p>
   <ul>
     <li><a href="https://museotorino.it/view/s/70e628f18ca248f4a5b938ae2b7a129f">MuseoTorino: Augusta Taurinorum</a></li>
     <li><a href="https://sigecweb.beniculturali.it/sigec/item/print/ICCD11441424">Catalogo generale dei beni culturali: Porta Palatina</a></li>

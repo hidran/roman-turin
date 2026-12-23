@@ -10,6 +10,8 @@ The model is original and generated in code from published archaeological data. 
 
 Inspired by Francesco Corni's drawing of Augusta Taurinorum: [Archivio Digitale Francesco Corni, record 21373](https://archivio.francescocorni.com/scheda/21373). The 3D model is a separate work and contains no part of the drawing.
 
+You can [buy a print of the drawing](https://inkline-edizioni.com/prodotto/stampa-disegno-di-francesco-corni/?codice=A_Ur_PIE_Torino1&titolo=Augusta%20Taurinorum,%20Torino) through the Fondazione Francesco Corni website. I have a copy myself.
+
 ## Run it locally
 
 There is no build step.
