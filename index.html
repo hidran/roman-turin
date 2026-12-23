@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Turín romana en vuelo</title>
-<meta name="description" content="Fly over Julia Augusta Taurinorum, Roman Turin in the 1st century AD: an interactive 3D reconstruction with a guided tour in six languages.">
+<meta name="description" content="Fly over Julia Augusta Taurinorum, Roman Turin in the 1st century AD: an interactive 3D reconstruction with a guided tour in six languages. Inspired by Francesco Corni's drawing of Augusta Taurinorum.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2377231a'/%3E%3Cpath d='M5 27V7h5v20M22 27V7h5v20M10 27V13h12v14M13 27v-6a3 3 0 016 0v6' fill='none' stroke='%23eeb649' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Forum&display=swap">
@@ -33,6 +33,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <style>
 #intro{position:fixed;inset:0;z-index:20;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:4vw;padding:72px 6vw 40px;transition:background .9s;background:var(--red)}
 #intro h1{font-size:clamp(40px,6.4vw,84px)}#intro p{font-size:clamp(17px,1.6vw,21px);max-width:34em;margin-top:18px}
+#intro .credit{font-size:16px;margin-top:10px}#info .credit{margin-top:10px}
 #intro .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;min-height:52px;align-items:center}
 .big{min-height:52px;padding:0 24px;font-size:19px;font-weight:700;background:var(--ochre);color:var(--deep)}.big.two{background:var(--deep);color:var(--white)}.big:hover{background:var(--white);color:var(--deep)}
 #plan{width:min(100%,74vh);justify-self:center;display:block;transition:opacity .6s}#plan rect{fill:#5d1a13;transition:fill .5s}#plan rect.b{fill:#efc9a0}#plan .w{fill:none;stroke:var(--ochre);stroke-width:7}#plan .r{fill:none;stroke:#4d8fbd;stroke-width:22;stroke-linecap:round}
@@ -43,6 +44,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <div>
     <h1 data-t="name">Turín romana en vuelo</h1>
     <p data-t="lead">Sobrevuela Julia Augusta Taurinorum: calles, casas, foro y murallas en el siglo I d.&nbsp;C.</p>
+    <p class="credit"><a href="https://archivio.francescocorni.com/scheda/21373" data-t="credit">Inspirada en el dibujo de Augusta Taurinorum de Francesco Corni.</a></p>
     <div class="go"><span id="wait" role="status"><span data-t="load">Construyendo la ciudad</span> <b id="pct">0 %</b></span><button class="big" id="tour" data-t="tour" hidden>Empezar la visita</button><button class="big two" id="free" data-t="free" hidden>Volar por libre</button></div>
   </div>
   <svg id="plan" viewBox="-430 -500 860 900" aria-hidden="true"></svg>
@@ -84,6 +86,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <div id="lift" hidden><button id="up"><svg class="i" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button><button id="down"><svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div>
 <nav id="list" hidden></nav>
 <section id="info" role="dialog" aria-modal="false" hidden><button class="x" id="shutinfo"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 data-t="help">Controles</h2><dl id="keys"></dl><h2 data-t="about">Fuentes</h2><p data-t="note"></p>
+  <p class="credit"><a href="https://archivio.francescocorni.com/scheda/21373" data-t="credit">Inspirada en el dibujo de Augusta Taurinorum de Francesco Corni.</a></p>
   <ul>
     <li><a href="https://museotorino.it/view/s/70e628f18ca248f4a5b938ae2b7a129f">MuseoTorino: Augusta Taurinorum</a></li>
     <li><a href="https://sigecweb.beniculturali.it/sigec/item/print/ICCD11441424">Catalogo generale dei beni culturali: Porta Palatina</a></li>

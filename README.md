@@ -4,6 +4,12 @@ An interactive 3D reconstruction of Julia Augusta Taurinorum, Roman Turin in the
 
 The model is original and generated in code from published archaeological data. Each place is marked as documented, partly known or conjecture; the sources are listed in the page under Controls.
 
+**Live:** https://hidran.github.io/roman-turin/
+
+## Credit
+
+Inspired by Francesco Corni's drawing of Augusta Taurinorum: [Archivio Digitale Francesco Corni, record 21373](https://archivio.francescocorni.com/scheda/21373). The 3D model is a separate work and contains no part of the drawing.
+
 ## Run it locally
 
 There is no build step.
