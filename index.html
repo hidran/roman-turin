@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turín romana en vuelo</title>
+<meta name="description" content="Fly over Julia Augusta Taurinorum, Roman Turin in the 1st century AD: an interactive 3D reconstruction with a guided tour in six languages.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2377231a'/%3E%3Cpath d='M5 27V7h5v20M22 27V7h5v20M10 27V13h12v14M13 27v-6a3 3 0 016 0v6' fill='none' stroke='%23eeb649' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Forum&display=swap">
+<style>
+:root{color-scheme:dark;--red:#77231a;--deep:#2a1411;--white:#fdf6ea;--ochre:#eeb649;--blue:#2c6e9e;--show:Forum,"Palatino Linotype",Palatino,serif;--text:"Alegreya Sans",Candara,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--red);color:var(--white);font:17px/1.42 var(--text)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px;padding:0 14px;border-radius:3px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}#view:focus{outline:0}
+h1,h2{font-family:var(--show);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}p{margin:0}a{color:var(--ochre)}[hidden]{display:none!important}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#view:active{cursor:grabbing}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#labels button{position:absolute;left:0;top:0;pointer-events:auto;min-height:32px;padding:2px 10px 3px;font-weight:500;font-size:15px;line-height:1.2;white-space:nowrap;background:var(--red);border-radius:3px;will-change:transform}
+#labels button::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:16px;margin-left:-1px;background:var(--red)}
+#labels button.now{background:var(--blue)}#labels button.now::after{background:var(--blue)}#labels button:hover,#labels button.on{background:var(--ochre);color:var(--deep)}#labels button:hover::after,#labels button.on::after{background:var(--ochre)}
+</style>
+<canvas id="view" tabindex="0" aria-label="Julia Augusta Taurinorum, 3D"></canvas>
+<div id="labels"></div>
+
+<style>
+#intro{position:fixed;inset:0;z-index:20;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:4vw;padding:72px 6vw 40px;transition:background .9s;background:var(--red)}
+#intro h1{font-size:clamp(40px,6.4vw,84px)}#intro p{font-size:clamp(17px,1.6vw,21px);max-width:34em;margin-top:18px}
+#intro .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;min-height:52px;align-items:center}
+.big{min-height:52px;padding:0 24px;font-size:19px;font-weight:700;background:var(--ochre);color:var(--deep)}.big.two{background:var(--deep);color:var(--white)}.big:hover{background:var(--white);color:var(--deep)}
+#plan{width:min(100%,74vh);justify-self:center;display:block;transition:opacity .6s}#plan rect{fill:#5d1a13;transition:fill .5s}#plan rect.b{fill:#efc9a0}#plan .w{fill:none;stroke:var(--ochre);stroke-width:7}#plan .r{fill:none;stroke:#4d8fbd;stroke-width:22;stroke-linecap:round}
+#intro.ready{background:linear-gradient(90deg,rgba(74,20,14,.9) 0,rgba(74,20,14,.62) 38%,rgba(74,20,14,0) 68%)}#intro.ready #plan{opacity:0}
+@media(max-width:760px){#intro{grid-template-columns:minmax(0,1fr);align-content:space-between;padding:84px 22px 28px;gap:20px}#plan{order:-1;width:min(86vw,44vh)}#intro.ready{background:linear-gradient(0deg,rgba(74,20,14,.94) 0,rgba(74,20,14,.74) 46%,rgba(74,20,14,0) 78%)}}
+</style>
+<main id="intro">
+  <div>
+    <h1 data-t="name">Turín romana en vuelo</h1>
+    <p data-t="lead">Sobrevuela Julia Augusta Taurinorum: calles, casas, foro y murallas en el siglo I d.&nbsp;C.</p>
+    <div class="go"><span id="wait" role="status"><span data-t="load">Construyendo la ciudad</span> <b id="pct">0 %</b></span><button class="big" id="tour" data-t="tour" hidden>Empezar la visita</button><button class="big two" id="free" data-t="free" hidden>Volar por libre</button></div>
+  </div>
+  <svg id="plan" viewBox="-430 -500 860 900" aria-hidden="true"></svg>
+</main>
+
+<style>
+#langs{position:fixed;z-index:30;top:12px;right:12px;display:flex;background:var(--deep);border-radius:3px;overflow:hidden}
+#langs button{min-width:42px;padding:0 8px;font-weight:700;border-radius:0}#langs button:hover{background:#4a2620}#langs button[aria-pressed=true]{background:var(--white);color:var(--deep)}
+#card{position:fixed;z-index:10;left:12px;bottom:12px;width:min(430px,calc(100vw - 24px));background:var(--red);border-radius:4px;overflow:hidden}
+#bar{height:5px;background:#4c140e}#bar i{display:block;height:100%;width:0;background:var(--ochre)}
+#card .in{padding:16px 20px 6px}#card h2{font-size:32px;margin-top:4px}#know{font-weight:700;font-size:15px;color:var(--ochre)}#know[data-k="2"]{color:#a8d3f0}
+#now{margin-top:8px;font-weight:500}#now b{font-weight:700;color:var(--ochre)}#body{margin-top:8px;max-height:34vh;overflow:auto}
+#card .nav{display:flex;align-items:center;padding:4px 8px 8px}#card .nav button{padding:0 11px;display:flex;align-items:center;gap:8px}#card .nav button:hover{background:#93342a}#card .nav .end{margin-left:auto}
+#tools{position:fixed;z-index:9;right:12px;bottom:12px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#map{display:block;width:210px;height:210px;border-radius:4px;cursor:pointer;background:#cdb98b}
+#row{display:flex;flex-wrap:wrap;justify-content:flex-end;background:var(--deep);border-radius:4px;max-width:calc(100vw - 480px)}#row>button{padding:0 10px}#row button:hover{background:#4a2620}#row button[aria-pressed=true]{background:var(--ochre);color:var(--deep);font-weight:700}
+#row label{display:flex;align-items:center;gap:8px;padding:0 8px;min-height:44px}#hour{width:92px;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none}#clock{min-width:3em;font-variant-numeric:tabular-nums}
+#hour::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#d98455,#f3d98b 28%,#fff3c9 50%,#f0b765 76%,#a6543f 88%,#2c4a78)}#hour::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#d98455,#f3d98b 28%,#fff3c9 50%,#f0b765 76%,#a6543f 88%,#2c4a78)}
+#hour::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:var(--ochre);border:3px solid var(--deep)}#hour::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ochre);border:3px solid var(--deep)}
+#list,#info{position:fixed;z-index:25;background:var(--deep);border-radius:4px;overflow:auto;max-height:calc(100% - 90px)}
+#list{right:12px;bottom:66px;width:min(330px,calc(100vw - 24px));padding:6px}#list button{display:flex;width:100%;text-align:left;align-items:center;padding:6px 14px;line-height:1.2}#list button:hover{background:#4a2620}#list button[aria-current=true]{background:var(--red);font-weight:700}
+#info{left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,calc(100vw - 24px));padding:22px 26px 24px}#info h2{font-size:28px;margin:18px 0 8px}#info h2:first-of-type{margin-top:0}#info dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0}#info dt{font-weight:700;color:var(--ochre)}#info dd{margin:0}#info ul{margin:12px 0 0;padding-left:20px}#info li{margin:4px 0}#info .x{position:absolute;top:8px;right:8px;padding:0 11px}
+#stick{position:fixed;z-index:8;left:20px;bottom:24px;width:120px;height:120px;border-radius:50%;background:rgba(42,20,17,.6);border:2px solid rgba(253,246,234,.55);touch-action:none}#stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:var(--ochre)}
+#lift{position:fixed;z-index:8;right:16px;bottom:76px;display:grid;gap:10px}#lift button{width:56px;height:56px;padding:15px;background:rgba(42,20,17,.75);border-radius:50%;touch-action:none}
+@media(max-width:1000px){#map{width:150px;height:150px}#row{max-width:calc(100vw - 24px)}#card{bottom:128px}}
+@media(max-width:760px){body{font-size:16px}#tools{left:8px;right:8px;bottom:8px;align-items:stretch}#map{display:none}#row{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:none}#row>*{flex:none}#card{left:8px;bottom:60px;width:calc(100vw - 16px)}#card .in{padding:12px 16px 2px}#card h2{font-size:26px}#body{max-height:23vh}#list{right:8px;bottom:60px}#stick{bottom:72px}#info{top:64px;transform:translateX(-50%);max-height:calc(100% - 128px)}#langs button{min-width:38px;padding:0 6px}#labels button{font-size:14px;padding:1px 8px 2px}}
+</style>
+<div id="langs" role="group" aria-label="Idioma"></div>
+<section id="card" hidden aria-live="polite">
+  <div id="bar"><i></i></div>
+  <div class="in"><div id="know"></div><h2 id="ttl"></h2><p id="now"></p><p id="body"></p></div>
+  <div class="nav"><button id="prev"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hold"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button id="next"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button id="say" hidden><svg class="i" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4zM17 9a4 4 0 010 6"/></svg><span></span></button><button id="shut" class="end"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+</section>
+<div id="tools" hidden>
+  <canvas id="map" width="420" height="420" role="img"></canvas>
+  <div id="row"><button id="places" aria-expanded="false" data-t="places">Lugares</button><button id="glide" aria-pressed="false" data-t="glide">Planear</button><label><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.500v2.500M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300L19 19M19 5l-1.700 1.700M6.700 17.300L5 19"/></svg><input id="hour" type="range" min="5" max="22" step="0.25" value="9.25"><span id="clock">9:15</span></label><button id="modern" aria-pressed="false" data-t="names">Nombres de hoy</button><button id="tags" aria-pressed="true" data-t="labels">Etiquetas</button><button id="help" data-t="help">Controles</button></div>
+</div>
+<div id="stick" hidden><i></i></div>
+<div id="lift" hidden><button id="up"><svg class="i" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button><button id="down"><svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div>
+<nav id="list" hidden></nav>
+<section id="info" role="dialog" aria-modal="false" hidden><button class="x" id="shutinfo"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 data-t="help">Controles</h2><dl id="keys"></dl><h2 data-t="about">Fuentes</h2><p data-t="note"></p>
+  <ul>
+    <li><a href="https://museotorino.it/view/s/70e628f18ca248f4a5b938ae2b7a129f">MuseoTorino: Augusta Taurinorum</a></li>
+    <li><a href="https://sigecweb.beniculturali.it/sigec/item/print/ICCD11441424">Catalogo generale dei beni culturali: Porta Palatina</a></li>
+    <li><a href="https://www.museotorino.it/resources/pdf/books/151/files/assets/common/downloads/page0290.pdf">Beni culturali ambientali: teatro, mura, torri (PDF)</a></li>
+    <li><a href="https://www.museotorino.it/resources/pdf/books/151/files/assets/common/downloads/page0801.pdf">Beni culturali ambientali: necropoli, anfiteatro (PDF)</a></li>
+    <li><a href="https://www.museotorino.it/resources/pdf/books/115/files/assets/common/downloads/page0027.pdf">Storia di Torino: foro, porte, strade (PDF)</a></li>
+    <li><a href="https://arxiv.org/pdf/1206.6062">A. C. Sparavigna, The orientation of Julia Augusta Taurinorum (PDF)</a></li>
+  </ul></section>
+
+<script src="js/texts.js"></script>
+<script src="js/places.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/city.js"></script>
+<script src="js/nature.js"></script>
+<script src="js/app.js"></script>
+<script>AT.boot(['https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js','https://unpkg.com/three@0.159.0/build/three.min.js'])</script>
+</body>
+</html>
